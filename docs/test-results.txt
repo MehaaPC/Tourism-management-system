@@ -1,0 +1,23 @@
+Tourism Management Java conversion — local verification log
+Environment: OpenJDK 21.0.12.1, Linux container
+
+Command:
+  javac -encoding UTF-8 -d target/classes src/main/java/com/wanderlust/TourismApp.java
+  javac -encoding UTF-8 -cp target/classes -d target/test-classes src/test/java/com/wanderlust/LogicSmokeTest.java
+  java -cp target/classes:target/test-classes com.wanderlust.LogicSmokeTest
+
+Observed output:
+  PASS: USD to INR conversion
+  PASS: INR to USD conversion
+  PASS: India to London timezone conversion
+  PASS: negative amount rejected
+  PASS: 4 logic smoke tests
+
+Status: Java source and dependency-free smoke tests compiled and ran successfully.
+Database integration: NOT RUN; no MySQL server/schema was available in this build environment.
+GUI screenshot validation: not yet completed; no screenshot is represented as a tested application output unless captured from an actual run.
+Maven package build: NOT RUN in this environment because Maven is not installed; pom.xml is included for use in a Maven-enabled environment.
+
+GUI capture:
+  screenshots/login-screen.png — captured from a live Swing login window under Xvfb.
+  screenshots/dashboard-without-jdbc-driver.png — captured from a live Swing dashboard after demo sign-in; this run did not include MySQL Connector/J, so the database error row is expected for this capture and is not a database integration test.
